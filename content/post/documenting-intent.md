@@ -1,7 +1,7 @@
 +++
 title = "Documenting Intent: The Why Agents Can't Read From Code"
 description = "Decision-making is the real bottleneck in the AI SDLC. Here's how we capture the why behind the code with glossaries and ADRs, without drowning in docs"
-date = 2026-11-22T12:00:00Z
+date = 2026-11-22T05:00:00Z
 author = "Yarel Maman"
 +++
 
