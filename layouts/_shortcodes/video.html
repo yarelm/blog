@@ -1,0 +1,7 @@
+{{- $src := .Get "src" -}}
+{{- if fileExists (printf "static/%s" $src) -}}
+<video src="{{ $src | relURL }}" autoplay muted loop playsinline controls preload="metadata" aria-label="{{ .Get "label" }}" style="display:block;width:100%;height:auto;aspect-ratio:16/9;margin:2rem 0;border-radius:.75rem"></video>
+{{- else -}}
+{{- warnf "Video missing: save it as static/%s" $src -}}
+{{- if hugo.IsServer }}<div style="display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;margin:2rem 0;border:2px dashed #2a6fdb;border-radius:.75rem;text-align:center">Your video goes here: save it as static/{{ $src }}</div>{{ end -}}
+{{- end -}}

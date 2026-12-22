@@ -1,0 +1,12 @@
+/* Fonts, hosted with the blog: Source Serif for reading, Inter for headings and menus */
+@font-face{font-family:"InterWeb";src:url("../fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"InterWeb";src:url("../fonts/inter-latin-wght-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"SourceSerifWeb";src:url("../fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"SourceSerifWeb";src:url("../fonts/source-serif-4-latin-wght-italic.woff2") format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+:root{--font-sans:"InterWeb",system-ui,sans-serif}
+.article-content{font-family:"SourceSerifWeb",Georgia,serif;font-size:1.125rem;line-height:1.7}
+.article-content :is(h2,h3,h4,table){font-family:"InterWeb",system-ui,sans-serif}
+.article-content table{font-size:.9rem}
+
+/* Diagrams keep a white card, so they stay readable in dark mode */
+.article-content img{background:#fff;border-radius:.75rem}

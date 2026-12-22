@@ -35,9 +35,9 @@ Assume you’re working on a project which involves a bunch of microservices tha
 
 * **Docker-compose Method**: Writing and maintaining docker-compose manifests (which are some sort of a duplicate of the existing K8s YAML manifests) that bring up your services + 3rd party dependencies for local testing.
 
-* **Local K8s Method: **Running a local Kubernetes cluster using minikube/k3s/kind/other, and deploying your services locally for testing, combined with a bunch of scripts.
+* **Local K8s Method:** Running a local Kubernetes cluster using minikube/k3s/kind/other, and deploying your services locally for testing, combined with a bunch of scripts.
 
-* **Test Suites Method: **Makefiles/bash scripts that start a per-service integration tests suites, where 3rd party dependencies are being launched locally as containers via Docker ([dockertest](https://github.com/ory/dockertest) for example, is a popular choice for such a setup).
+* **Test Suites Method:** Makefiles/bash scripts that start a per-service integration tests suites, where 3rd party dependencies are being launched locally as containers via Docker ([dockertest](https://github.com/ory/dockertest) for example, is a popular choice for such a setup).
 
 These are all possible options for how to run and test your application locally.
 
@@ -63,9 +63,9 @@ In the **Docker-compose Method**, you find yourself violating the [“single sou
 
 **Running integration tests ≠ actual integration**
 
-In the **Test Suites Method, **while running integration tests is a good practice with a lot of benefits (even when running locally), it still isn’t the same as integrating your change on a real cloud environment. In some cases, there are integration/deployment bugs and failures it might not detect (such as network connectivity issues to other services, configuration issues, boot crashes, etc.)
+In the **Test Suites Method,** while running integration tests is a good practice with a lot of benefits (even when running locally), it still isn’t the same as integrating your change on a real cloud environment. In some cases, there are integration/deployment bugs and failures it might not detect (such as network connectivity issues to other services, configuration issues, boot crashes, etc.)
 
-The disadvantages described above hurt your development experience by making you less productive. And in many cases, they do not reflect reality (A classic case of “[*It works on my machine!](https://hackernoon.com/it-works-on-my-machine-f7a1e3d90c63)”) *and by that, they bring little value*.*
+The disadvantages described above hurt your development experience by making you less productive. And in many cases, they do not reflect reality (A classic case of “*[It works on my machine!](https://hackernoon.com/it-works-on-my-machine-f7a1e3d90c63)*”) *and by that, they bring little value.*
 
 Is there a better, more modern way of approaching the local development phase, while improving productivity and usability? Yes, yes there is.
 

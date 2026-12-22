@@ -48,7 +48,7 @@ Cilium replaces kube-proxy for BPF.kube-proxy uses iptables which [is being repl
 
 Google Cloud Platform is keeping GKE (Google Kubernetes Engine) in the loop by leveraging Cilium into their own mechanism, [Dataplane V2](https://cloud.google.com/blog/products/containers-kubernetes/bringing-ebpf-and-cilium-to-google-kubernetes-engine). But is Dataplane V2 really a Google-managed Cilium for GKE? We did love our managed services, right? This calls for a close inspection.
 
-Upon inspecting Google’s [documentation of Dataplane V2 concepts](https://cloud.google.com/kubernetes-engine/docs/concepts/dataplane-v2), there is no indication or reference to the Cilium project (at the time of writing this blog post). However, in the [official blog post](https://cloud.google.com/blog/products/containers-kubernetes/bringing-ebpf-and-cilium-to-google-kubernetes-engine) and in [some documentation](https://cloud.google.com/kubernetes-engine/docs/how-to/dataplane-v2), there are *some *minor references.
+Upon inspecting Google’s [documentation of Dataplane V2 concepts](https://cloud.google.com/kubernetes-engine/docs/concepts/dataplane-v2), there is no indication or reference to the Cilium project (at the time of writing this blog post). However, in the [official blog post](https://cloud.google.com/blog/products/containers-kubernetes/bringing-ebpf-and-cilium-to-google-kubernetes-engine) and in [some documentation](https://cloud.google.com/kubernetes-engine/docs/how-to/dataplane-v2), there are *some* minor references.
 
 Dataplane V2 control plane is deployed as a K8s DaemonSet called anetd. A quick kubectl describe daemonsets.apps -n kube-system anetd reveals that it is using the image gke.gcr.io/cilium/cilium:v1.9.4-gke.17.
 
@@ -58,7 +58,7 @@ So, is that really Cilium? Let’s run kubectl exec -n kube-system -ti ds/anetd 
 
 Yes! It’s indeed Cilium 1.9.4 ! However, upon comparing it with the official Cilium v1.9.4 image, we get a slightly different result:
 
-    Client: 1.9.4 **07b62884c** **2021-02-03T11:45:44-08:00** go version go1.15.7 linux/amd64
+    Client: 1.9.4 07b62884c 2021-02-03T11:45:44-08:00 go version go1.15.7 linux/amd64
 
 Now let’s compare the Docker images gke.gcr.io/cilium/cilium:v1.9.4-gke.17 and quay.io/cilium/cilium:v1.9.4 with a tool like [Dive](https://github.com/wagoodman/dive). It seems like there are some changes in the layers, but it’s hard for me to tell if there is any major logic change between them when it comes to Cilium’s offerings.
 >  **It’s also worth mentioning that in this [blog post](https://cilium.io/blog/2020/08/19/google-chooses-cilium-for-gke-networking), it’s claimed that Google stepped in and contributed a number of meaningful features to the Cilium project. I think that shows a certain degree of commitment.**
