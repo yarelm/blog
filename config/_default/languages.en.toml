@@ -1,0 +1,21 @@
+locale = "en"
+label = "English"
+weight = 1
+title = "Yarel Maman's Blog"
+
+[params]
+  displayName = "EN"
+  isoCode = "en"
+  rtl = false
+  dateFormat = "January 2, 2006"
+
+[params.author]
+  name = "Yarel Maman"
+  # headline = "One line about you"
+  # image = "img/me.jpg"   # put the photo in assets/img/
+  links = [
+    { x-twitter = "https://twitter.com/YarelMam" },
+    { github = "https://github.com/yarelm" },
+    { linkedin = "https://www.linkedin.com/in/ymaman/" },
+    { email = "mailto:yarel.maman@gmail.com" },
+  ]

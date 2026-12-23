@@ -59,11 +59,11 @@ We will create a single private Cloud SQL instance, and “connect” it to our 
 
 ## Here Comes The Practical Part! 👩‍🔧
 
-The [**developer-envs](https://github.com/doitintl/developer-envs)** repo contains all of the relevant IaC and GitOps code.
+The **[developer-envs](https://github.com/doitintl/developer-envs)** repo contains all of the relevant IaC and GitOps code.
 
 ### Infrastructure-as-Code (IaC)
 
-No need to do this manually. We will be using Terraform as Infrastructure-as-Code to bootstrap this for us. [**Show me the code!](https://github.com/doitintl/developer-envs/tree/master/tf)**
+No need to do this manually. We will be using Terraform as Infrastructure-as-Code to bootstrap this for us. **[Show me the code!](https://github.com/doitintl/developer-envs/tree/master/tf)**
 
 We’ll use [Terraform Kubernetes Provider](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs) for setting up K8s namespace per environment, as well as creating general ConfigMaps that contains infra related parameters (for example, PubSub topic name, GCP Project ID, etc)
 
@@ -73,9 +73,9 @@ Using an infra-as-code tool (such as Terraform) is **crucial** to this concept �
 
 ### GitOps
 
-Next, we’ll also use [**ArgoCD](https://argoproj.github.io/argo-cd/)** to control and deploy our different environments in K8s. ArgoCD is a popular GitOps continuous delivery tool that, in my opinion, fits well with our multi-tenant use case. [**Show me the code!](https://github.com/doitintl/developer-envs/tree/master/argo)**
+Next, we’ll also use **[ArgoCD](https://argoproj.github.io/argo-cd/)** to control and deploy our different environments in K8s. ArgoCD is a popular GitOps continuous delivery tool that, in my opinion, fits well with our multi-tenant use case. **[Show me the code!](https://github.com/doitintl/developer-envs/tree/master/argo)**
 
-We will define most of our K8s resources as YAML files, and we will use [**Kustomize](https://kustomize.io/)** to customize our configuration.
+We will define most of our K8s resources as YAML files, and we will use **[Kustomize](https://kustomize.io/)** to customize our configuration.
 
 Kustomize is a configuration tool that allows you to define a “base” configuration, and many “overlays” on top of that, all sharing the base configuration (sort of a poor man’s inheritance). This is ideal for situations where you have multiple environments, and you want them all to share a common configuration ancestor.
 
@@ -132,7 +132,7 @@ Or in simpler terms: It allows you to run your service locally, on your machine,
 
 So, let’s say you made a change in the env-consumer microservice and want to test it out. So you run:
 
- <iframe src="https://medium.com/media/462ac6cae05da71400179770a2f0fcda" frameborder=0></iframe>
+<!-- Medium embed, not shown: <iframe src="https://medium.com/media/462ac6cae05da71400179770a2f0fcda" frameborder=0></iframe> -->
 
 And in a matter of seconds, it’s deployed and running with your new change.
 
@@ -160,13 +160,13 @@ How to make that happen:
 
  1. Edit the tf/personal.tfvars file and add Ezekiel to the list of tenants:
 
- <iframe src="https://medium.com/media/d77e436705afe044f9ea81459eed44c9" frameborder=0></iframe>
+<!-- Medium embed, not shown: <iframe src="https://medium.com/media/d77e436705afe044f9ea81459eed44c9" frameborder=0></iframe> -->
 
 2. Apply the change by runningterraform apply -f personal.tfvars
 
 3. Add an ArgoCD application for Ezekiel’s environment by appending the following snippet into argo/apps/applications.yaml, then commit, and push the change.
 
- <iframe src="https://medium.com/media/aefb644540de3353b0c8c08f4c0c0c04" frameborder=0></iframe>
+<!-- Medium embed, not shown: <iframe src="https://medium.com/media/aefb644540de3353b0c8c08f4c0c0c04" frameborder=0></iframe> -->
 
 That’s it! As ArgoCD is synced to track the apps folder, it will automatically notice ezekiel-env was added, and will ready the environment. I’m sure Ezekiel will be happy.
 
