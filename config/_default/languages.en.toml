@@ -16,5 +16,6 @@ title = "Yarel Maman's Blog"
   links = [
     { x-twitter = "https://twitter.com/YarelMam" },
     { github = "https://github.com/yarelm" },
+    { linkedin = "https://www.linkedin.com/in/ymaman/" },
     { email = "mailto:yarel.maman@gmail.com" },
   ]
