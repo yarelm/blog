@@ -13,9 +13,11 @@ Over the past year, I’ve been building and iterating on our own AI-native Soft
 > **TL;DR**
 >
 > - Human attention is the new bottleneck. Spend it only on judgment, context and taste.
+> - Most AI-generated code shouldn’t be reviewed by a human. Save review for changes that are risky or hard to undo.
+> - End-to-end verification is what makes that safe. Tests prove the parts work; only E2E proves the system does.
 > - Keep the codebase healthy by gardening it: guardrails, review agents, frequent refactoring.
 > - Keep the decisions and intent, not the design. Code tells you *how*, but not *why*.
-> - Building and planning are done in steps, where each step reveals unknowns
+> - Build in small, verified slices, riskiest first, so wrong assumptions fail early and cheaply.
 
 One caveat before we start: this workflow changes constantly. It’s the result of almost a year of experiments, dogfooding and trial and error, and it reached a stable point we’re happy with. People use it every day, and internal feedback keeps trending up. It won’t stop changing here.
 
