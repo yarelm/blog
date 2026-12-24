@@ -323,7 +323,7 @@ Both tasks go through the same phases; the fast pass spends human time only wher
 
 This debate is everywhere right now, so here’s where I stand.
 
-I started building our in-house SDLC more than a year ago. Back then there were no mature SDLC products, and the open-source frameworks I tried didn’t fit our needs. It’s never been a full-time job: I spend about 20 to 30% of my time building and maintaining it, and use it daily for the rest of my work.
+I started building our in-house SDLC about a year ago. Back then there were no mature SDLC products, and the open-source frameworks I tried didn’t fit our needs. It’s never been a full-time job: I spend about 20 to 30% of my time building and maintaining it, and use it daily for the rest of my work.
 
 Since then I’ve changed the flow countless times. Some changes came from models improving and needing less guidance. Others came from tailoring it to **us**, through feedback and daily use. That second kind, an SDLC shaped around **your** team, is the part I doubt any product can give you.
 
