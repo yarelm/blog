@@ -77,7 +77,7 @@ As a rule of thumb, I think good signs of areas that may still require more care
 
 The good news is, that for many of these cases, you don’t necessarily need to keep a human involved over time. You can still climb the hill and reduce human involvement by crafting skills and domain guidance into the codebase. For example - if you’re building an agentic harness, or building a system to analyze your data, build a proper eval, and define your north stars as a skill, don’t rely on the LLM to make the smart calls.
 
-![Curve showing human judgment rising from standard backend tasks to agentic flows as the LLM lacks more expertise. Skills, evals and domain guidance lower it. Critical areas like payments sit above the curve.](/images/ai-sdlc/judgment-curve.png)
+![Curve showing human judgment rising with missing expertise, from standard backend tasks, some of which can run without a human, to agentic flows, and with business risk: critical areas like payments sit above the curve. Skills, evals and domain guidance lower it.](/images/ai-sdlc/judgment-curve.png)
 
 ### Pillar 2: Keep the garden healthy
 
@@ -330,6 +330,8 @@ There’s no right answer, and either way someone has to define and maintain you
 As models improve, our harnesses will get leaner. We’ll relax more guardrails and checkpoints as we build the trust to give agents more autonomy.
 
 Next on our roadmap: making the process more efficient while keeping it safe. That starts with **running entire SDLC sessions in the cloud**: agents work on their own, design and PR review focus on what matters, and engineers get a Slack ping only when human judgment is actually needed.
+
+We also want to go deeper into the edges of the process: **product and production**. Agents will distill insights from both and feed them back into the process, so a human can prioritize and pick what we work on next.
 
 The AI SDLC has become less about technical tricks and much more about **process and workflow**. AI will probably never read our minds. Our role as humans stays centered on defining and shaping intent and goals for our specific needs. The job is finding the right balance between when to take control and when to let go.
 
