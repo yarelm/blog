@@ -47,7 +47,7 @@ Agents handle what they can on their own; only the real decisions reach a person
 
 I believe most AI-generated code **shouldn’t** be reviewed by a human. That doesn’t mean all code is equal, though.
 
-Instead of reviewing everything, we explicitly define changes that are **high risk** and genuinely benefit from a human pair of eyes, like:
+Instead of reviewing everything (or nothing), we explicitly define changes that are **high risk** and genuinely benefit from a human pair of eyes, like:
 
 - **Stateful schema changes** (database schemas, Temporal contracts)
 - **APIs**
@@ -55,6 +55,8 @@ Instead of reviewing everything, we explicitly define changes that are **high ri
 - **High-risk critical paths**: high business-risk migrations, authentication flows and so on
 
 These are the changes that are painful to unwind. Changing a public API or migrating production data once you have real users can be a real pain, so it makes sense to review those up front.
+
+Everywhere else, the engineer’s attention moves from the code to the design. We review designs more often than we used to, and on PRs eligible for human review, we mostly ask questions: why this approach, what happens when it fails, how was it verified? We look at the code occasionally, but mostly skim it for the high-level picture and the component structure. Close, line-by-line reading is mostly for the high-risk areas.
 
 ![Two-by-two of how hard a change is to undo against its blast radius. Schema changes, public APIs, agent prompts and auth get human review; routine tasks, refactors and tests ship with agents.](/images/ai-sdlc/risk-map.png)
 
@@ -164,6 +166,8 @@ By design, **this is not a waterfall.** Real development rarely moves in a strai
 
 The agent interviews the PM about the problem, how the customer experiences it, and the desired outcome. Given customer transcripts, requests and testimonials, it can also sum up what the change solves for them.
 
+**Example:** say we’re building an LLM customer support agent, the feature in the video above. The PM starts with “we need a support bot”. The interview gets to the real problem: customers wait too long for answers to simple questions. The Intent Brief captures that problem and the outcome we want: customers get quick answers they can trust. It doesn’t say how to build it.
+
 > **Why an Intent Brief and not a PRD?**
 >
 > I wrote about it [here](https://www.yarelm.com/product-intent-over-prds/). Short version: we tried PRDs, and their strict requirements overfit the whole process. They pinned it to the first product exploration, before any engineering perspective, and we ended up with overcomplicated solutions.
@@ -190,6 +194,8 @@ Some changes don’t touch the UI but still affect the system: breaking up a mon
 3. Once the engineer and agent work through the threads, the agent drafts an approach, runs a subagent pass to try to simplify it, and presents it for review.
 4. The engineer challenges, questions and approves it. The approach doc is expected to change during delivery and is never treated as a source of truth.
 
+**Example:** for the support agent, the threads could be a discussion (when should it hand over to a person?), some research (which questions come up most?) and a quick prototype (can one prompt answer them well?). The approach doc lands on one agent with a few internal data tools, and names answer quality as the biggest unknown.
+
 ### 3. Delivery
 
 - **What:** Plan the work, build the solution, and verify it works end to end.
@@ -210,7 +216,7 @@ Every plan rests on assumptions: the model can do this task, the data we need ex
 
 When an assumption fails in slice one, it costs an hour and we replan. When it fails after everything else was built on top of it, it costs the whole project, and you may end up starting from scratch.
 
-Say you’re building an LLM customer support agent. The riskiest assumption is that the core prompt can answer support questions well at all, so that goes first:
+Back to the support agent. The riskiest assumption is that the core prompt can answer support questions well at all, so that goes first:
 
 | Slice | What we build | How we verify |
 | --- | --- | --- |
@@ -288,6 +294,8 @@ The E2E Verify slice is arguably the one that matters most. Because it knows the
 7. Once the PR is merged and deployed, the agent verifies the deployment went well, then triggers the flow and watches it through logs, Temporal and traces. If something breaks, it will provide a fix.
 
 At any point in Ship, feedback can start a new Delivery slice and loop right back.
+
+**Example:** on the support agent’s PR, an engineer asks what happens when a data tool times out. The agent checks the code and finds that it would answer without the data. That’s real, high impact and likely enough, so it becomes a new slice with its own verification.
 
 ![Ship flow: open PR, CI checks, review triage, merge and deploy, post-deploy. Substantial fixes and hotfixes go back through a Delivery slice and a new PR.](/images/ai-sdlc/ship-flow.png)
 
