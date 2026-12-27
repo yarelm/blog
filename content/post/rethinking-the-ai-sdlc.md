@@ -47,6 +47,8 @@ Agents handle what they can on their own; only the real decisions reach a person
 
 I believe most AI-generated code **shouldn’t** be reviewed by a human. That doesn’t mean all code is equal, though.
 
+It also doesn’t mean we own it any less. We don’t read every line or know every small detail, but **we still own the outcome**. Every engineer who ships a PR needs to feel comfortable with the result, even if they never looked at the code. When something breaks, “it’s Claude’s fault” is not a good excuse.
+
 Instead of reviewing everything (or nothing), we explicitly define changes that are **high risk** and genuinely benefit from a human pair of eyes, like:
 
 - **Stateful schema changes** (database schemas, Temporal contracts)
