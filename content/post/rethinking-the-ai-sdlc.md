@@ -6,20 +6,22 @@ draft: false
 images: ["/images/ai-sdlc/preview.png"]
 ---
 
-Building with AI agents has made generating code almost effortless. The bottleneck is no longer typing. It’s knowing *what* to build, keeping the codebase healthy over time, and verifying that changes actually work, without turning humans into rubber stamps.
+Building with AI agents has made generating code almost effortless. The bottleneck is no longer coding. It’s knowing *what* to build, keeping the codebase healthy over time, and verifying that changes actually work, without turning humans into rubber stamps.
 
 Over the past year, I’ve been building and iterating on our own AI-native Software Development Lifecycle (SDLC) at Backline.ai. Here are the principles behind it, and the exact workflow we use to ship.
 
 > **TL;DR**
 >
 > - Human attention is the new bottleneck. Spend it only on judgment, context and taste.
-> - Most AI-generated code shouldn’t be reviewed by a human. Save review for changes that are risky or hard to undo.
+> - You’ll want to reach a point where most AI-generated code isn’t reviewed by a human. Save review for changes that are risky or hard to undo.
 > - End-to-end verification is what makes that safe. Tests prove the parts work; only E2E proves the system does.
 > - Keep the codebase healthy by gardening it: guardrails, review agents, frequent refactoring.
 > - Keep the decisions and intent, not the design. Code tells you *how*, but not *why*.
 > - Build in small, verified slices, riskiest first, so wrong assumptions fail early and cheaply.
 
-One caveat before we start: this workflow changes constantly. It’s the result of almost a year of experiments, dogfooding and trial and error, and it reached a stable point we’re happy with. People use it every day, and internal feedback keeps trending up. It won’t stop changing here.
+One caveat before we start: this workflow changes constantly. It’s the result of about a year of experiments, dogfooding and trial and error, and it reached a stable point we’re happy with. People use it every day, and internal feedback keeps trending up. It won’t stop changing here.
+
+The same goes for the principles below. Some of them may turn out to be wrong at some point, and that’s fine. Things move fast, so we have to keep an open mind and let go of old habits and old assumptions, including the ones in this post.
 
 ## Core principles
 
@@ -36,8 +38,6 @@ That changes what a good process looks like. The old question was “how do we p
 I design everything around that. Agents should figure out what they can on their own and come to us only with real decisions. When they do, the decision should be small and clear enough that we can give it real thought.
 
 The failure mode is easy to slip into: a process full of checkpoints where people approve things they haven’t really read.
-
-> It feels safe, but it’s the worst of both worlds. You’re slow, and nobody is really looking.
 
 ![Funnel: agents turn out plans, questions, code, PRs and docs and work through them, and only real decisions reach you.](/images/ai-sdlc/attention-funnel.png)
 
@@ -60,21 +60,19 @@ Everywhere else, the engineer’s attention moves from the code to the design. W
 
 ![Two-by-two of how hard a change is to undo against its blast radius. Schema changes, public APIs, agent prompts and auth get human review; routine tasks, refactors and tests ship with agents.](/images/ai-sdlc/risk-map.png)
 
-Changes that are both hard to undo and widely felt get a human review up front; routine work ships on tests and review agents.
-
 #### You can outsource the building, not the thinking
 
 It’s so easy to build nowadays that many people skip the thinking entirely.
 
 An AI SDLC should center on understanding problems deeply and turning them into simple, maintainable, reliable solutions. How much engineering judgment you need sits on a spectrum, and it depends heavily on what you’re building.
 
-We mainly build agentic flows, like many others. You might be surprised to hear this, but **LLMs are actually pretty bad at AI engineering.** It makes sense once you think about it: AI engineering practices shift monthly, while LLMs are mostly trained on past knowledge. Also, a patchy solution in code is different from a patchy solution in agents (non-deterministic, overfitting risk, etc.).
+Take agentic flows, which is mostly what we build. You might be surprised to hear this, but **LLMs are actually pretty bad at AI engineering.** There are two reasons. First, AI engineering practices shift monthly, while LLMs are mostly trained on past knowledge. Second, a quick patch is riskier in an agent than in regular code. Agents are non-deterministic, and it’s easy to overfit: the patch fixes the case you tested and breaks others.
 
 On the other hand, plenty of standard backend tasks need far less human judgment. Some of them we can automate end to end, like a “factory”.
 
 As a rule of thumb, I think good signs of areas that may still require more careful judgment are:
 
-- Areas that require expertise/domain knowledge/taste that LLM knowledge lacks
+- Areas that require specific expertise/domain knowledge/taste that LLM knowledge lacks
 - Critical areas that an issue there can mean high risk for the business, like payments logic.
 
 The good news is, that for many of these cases, you don’t necessarily need to keep a human involved over time. You can still climb the hill and reduce human involvement by crafting skills and domain guidance into the codebase. For example - if you’re building an agentic harness, or building a system to analyze your data, build a proper eval, and define your north stars as a skill, don’t rely on the LLM to make the smart calls.
@@ -103,7 +101,7 @@ We keep it that way by shifting from writing every line to gardening the system:
 
 Each layer of verification adds more confidence to merge and deploy with less human involvement, and removes a bottleneck along the way:
 
-- **Layered tests:** The wider the net, the higher the confidence.
+- **Layered tests:** The wider the net, the higher the confidence. This is a golden age for testing: agents can now write all the tests you never had time for.
 - **End-to-end (E2E) verification:** an agent spins up a replica of the system, uses it like a real user, watches how it behaves and returns evidence that it works.
 
 E2E verification skill is the one capability I think every dev team should work toward. Tests may prove the parts work. Only E2E proves the system does what it was meant to do and it actually works.
@@ -116,7 +114,7 @@ We use [Tilt](https://tilt.dev) to bring up our system in remote cloud workspace
 
 We started with up-front design: a design phase where an engineer spent most of their time planning, brainstorming and writing a spec. That worked for straightforward tasks. For complex ones it often didn’t, because complex tasks are full of unknown unknowns, and often can’t be planned properly in a single agentic session.
 
-Design for complex tasks is an evolution. It emerges through writing code, prototyping, researching and getting engineering feedback. The odds of nailing the final design before touching the code are low. So we start with a brainstorm that leads to a **non-binding, high-level approach doc** (more in Phase 2), not a rigid spec.
+Design for complex tasks is an evolution. It emerges through writing code, prototyping, researching and getting engineering feedback. The odds of nailing the final design or spec before touching the code are low. So we start with a brainstorm that leads to a **non-binding, high-level approach doc** (more in Phase 2), not a rigid spec.
 
 We still want engineers aligned on the high-level architecture, even if they can’t follow every change. So we generate HTML design artifacts they can review, mostly by asking Claude targeted questions about how things fit together.
 
@@ -135,8 +133,6 @@ So our agents create and update **ADRs (Architectural Decision Records)** throug
 
 ![A design doc splits in two: how it works is not kept because the code is the source of truth; why, the decisions and intent, is kept as ADRs.](/images/ai-sdlc/how-vs-why.png)
 
-The how goes stale with every change, so the code carries it; the why and the intent are kept on record.
-
 #### The SDLC evolves as models improve
 
 I’ve made significant changes to the workflow every time a new model dropped. With Opus 5.0, the skills needed heavy guidance on communication style. By Opus 5.5, the model mostly figured it out on its own, so I stripped most of that out. At some point I even stripped almost half of the skill contents.
@@ -152,6 +148,8 @@ The workflow moves through five phases. Each phase is a dedicated skill with a c
 `Intent (Product / UX / Engineering) → Approach → Delivery → Ship → Conclude`
 
 By design, **this is not a waterfall.** Real development rarely moves in a straight line, so the workflow lets you loop back whenever new information turns up.
+
+In practice, it’s very dynamic. A product question can come up halfway through the process, and we challenge it against the product intent before moving on. Sometimes we even add a slice or change the design in the middle of delivery. We accept that as part of the process.
 
 ![The five phases, Intent, Approach, Delivery, Ship and Conclude, with PR feedback looping from Ship back to Delivery.](/images/ai-sdlc/phases.png)
 
@@ -194,7 +192,7 @@ Some changes don’t touch the UI but still affect the system: breaking up a mon
 3. Once the engineer and agent work through the threads, the agent drafts an approach, runs a subagent pass to try to simplify it, and presents it for review.
 4. The engineer challenges, questions and approves it. The approach doc is expected to change during delivery and is never treated as a source of truth.
 
-**Example:** for the support agent, the threads could be a discussion (when should it hand over to a person?), some research (which questions come up most?) and a quick prototype (can one prompt answer them well?). The approach doc lands on one agent with a few internal data tools, and names answer quality as the biggest unknown.
+**Example:** for the support agent, the threads could be a discussion (one agent or several?), some research (how should it get customer data: existing APIs or a new service?) and a quick prototype (can one prompt answer them well?). The approach doc lands on one agent with a few internal data tools, and names answer quality as the biggest unknown.
 
 ### 3. Delivery
 
@@ -203,10 +201,14 @@ Some changes don’t touch the UI but still affect the system: breaking up a mon
 - **Output:** The **implementation**, verified end to end.
 - **Why:** A large task planned in one go hides its unknowns and its assumptions. Small, verified slices surface them early, while they’re still cheap to fix.
 
+#### Why we work in slices
+
 Delivery starts with a **Slice Map** where we divide the work into slices. A *slice* is a self-contained unit of planning and execution that ends with verification. We slice for two reasons:
 
-1. **Context management:** asking an LLM to plan and build a massive task in one session drives up cost and lowers quality. Details get forgotten and mistakes creep in. Try to work on a long session with a few iterations of compaction, and you’ll feel it.
+1. **Context management:** asking an LLM to plan and build a massive task in one session drives up cost and lowers quality. Details get forgotten and mistakes creep in. If you’ve worked in one long session through a few rounds of compaction, you’ve felt it.
 2. **Vertical slicing:** building and verifying a thin end-to-end piece early gives you real insight to steer the next slice.
+
+The slice method mirrors how seasoned engineers worked before AI: you uncover obstacles by building, not by predicting every edge case on paper.
 
 #### Slices are ordered by what they teach us
 
@@ -235,13 +237,15 @@ Each slice runs a tight loop. Only two of its eight steps need a human:
 1. Start with a fresh LLM context.
 2. Explore the codebase and draft a plan.
 3. Ask the engineer any critical judgment questions, usually a few. (**human**)
-4. Walk the engineer through the plan for pushback and approval, while a plan-reviewer subagent looks for conceptual issues and simplifications in the background. (**human**)
+4. Walk the engineer through the plan for pushback and approval. In the background, a plan-reviewer subagent looks for conceptual issues and simplifications. (**human**)
 5. Create or update ADRs from the decisions made.
 6. Build, following our coding guidelines and rules, and run the tests.
 7. Run lean simplification subagents to catch code smells and complex code. Fixes that don’t change the agreed behavior are applied automatically.
 8. Verify end to end via Tilt, where relevant.
 
 After approval in step 4, the build and verification run completely on their own.
+
+![The eight-step slice loop. Only step 3, key questions, and step 4, plan review, need a human.](/images/ai-sdlc/slice-loop.png)
 
 > **What’s in a slice plan?**
 >
@@ -252,13 +256,7 @@ After approval in step 4, the build and verification run completely on their own
 >
 > It’s not a complete implementation plan. It leaves room for the build, but defines what “done” means and settles the high-risk parts up front.
 >
-> The goal is to keep it short to read and understand in under 5 minutes.
-
-The slice method mirrors how seasoned engineers worked before AI: you uncover obstacles by building, not by predicting every edge case on paper.
-
-![The eight-step slice loop. Only step 3, key questions, and step 4, plan review, need a human.](/images/ai-sdlc/slice-loop.png)
-
-The human steps sit together at the start; once the plan is approved, the agent runs steps 5 to 8 on its own, then the next slice begins.
+> The goal is a plan you can read and understand in under 5 minutes.
 
 #### Types of slices
 
@@ -267,7 +265,7 @@ The slice map changes as you learn. You can add slices mid-delivery, or go from 
 | Slice | When it’s used | Added |
 | --- | --- | --- |
 | **Build** | The classic: explore, plan, build, test, using the loop above | By the slice map |
-| **Think-Through** | Mid-delivery you hit an unexpected obstacle and say “let’s brainstorm/research through properly in its own slice first” | By hand, when needed |
+| **Think-Through** | You hit an unexpected obstacle mid-delivery and need to research or brainstorm it properly first | By hand, when needed |
 | **Readiness** | Subagents review the work through separate lenses (security, deployment, testing), rank issues by impact and risk, and suggest fixes | Automatically, near the end |
 | **E2E Verify** | Spin up the whole system with Tilt and verify the work against the product intent and the slice decisions | Automatically, last |
 
@@ -280,18 +278,19 @@ The E2E Verify slice is arguably the one that matters most. Because it knows the
 - **Output:** The change, **merged, deployed and confirmed working** in production.
 - **Why:** Code isn’t done when it’s written. It’s done when it runs in production and behaves as intended.
 
-1. Suggests a single PR or stacked PRs. Stacking mostly helps when a change spans several layers or services.
-2. Opens a PR with a title and notes that follow our conventions.
-3. Monitors CI and fixes failures automatically.
-4. CI code review bots, running on a different LLM model, review the PR with our custom rules and guidance. Humans do a focused review too, when needed.
+Once every slice is verified, the agent takes the change from PR to production:
+
+1. **Pick the PR structure.** The agent suggests a single PR or stacked PRs. Stacking mostly helps when a change spans several layers or services.
+2. **Open the PR** with a title and notes that follow our conventions.
+3. **Keep it green.** The agent monitors CI, fixes failures, rebases on main and resolves conflicts automatically.
+4. **Review.** CI code review bots, running on a different LLM model, review the PR with our custom rules and guidance. Humans do a focused review too, when needed.
 5. **Triage reviewer comments.** When a human or bot leaves a PR comment, the agent reads it, investigates the code, and builds a structured breakdown:
    - **TL;DR** of the comment
    - **Is it real?** Yes or no, backed by evidence from the code
    - **Impact:** what happens if it occurs
    - **Probability:** a rare edge case or a common path
    - **Suggested fix:** apply it on the spot, or start a new Delivery slice if it’s substantial
-6. Rebases on main and resolves conflicts automatically.
-7. Once the PR is merged and deployed, the agent verifies the deployment went well, then triggers the flow and watches it through logs, Temporal and traces. If something breaks, it will provide a fix.
+6. **Verify after deploy.** Once the PR is merged and deployed, the agent verifies the deployment went well, then triggers the flow and watches it through logs, Temporal and traces. If something breaks, it’s handled with a fix.
 
 At any point in Ship, feedback can start a new Delivery slice and loop right back.
 
